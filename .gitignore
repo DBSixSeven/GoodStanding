@@ -1,0 +1,17 @@
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local packaging & build artifacts
+dist/
+.release/
+node_modules/
+*.zip
+*.bak
+*.tmp

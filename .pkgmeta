@@ -1,0 +1,12 @@
+package-as: GoodStanding
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - dist
+  - README.md
+  - .github
+  - .gitignore
+  - .pkgmeta

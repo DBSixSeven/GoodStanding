@@ -1,0 +1,23 @@
+## Interface: 120200, 120107, 16001
+## Title: GoodStanding
+## Notes: A positive-only, Uber-style reputation and dungeon tracker for WoW: Retail & Forever. Earn collectible 3D character commendation cards from PUG runs without toxicity, blacklists, or friend-boosting.
+## Author: GoodStanding
+## Version: 1.4.1
+## X-Website: https://github.com/DBSixSeven/GoodStanding
+## X-License: GPLv3
+## X-Curse-Project-ID: 1800914
+## X-Wago-ID: EGPa93N1
+## IconTexture: Interface\AddOns\GoodStanding\Media\icon.tga
+## OptionalDeps: DaylightUI, FlareUI, ElvUI, AddOnSkins, EllesmereUI, Ace3, LibStub, LibDataBroker-1.1, LibDBIcon-1.0
+## SavedVariables: GoodStandingDB
+
+CardToast.lua
+Core.lua
+Skin.lua
+Database.lua
+Sync.lua
+Tracker.lua
+Tooltip.lua
+Settings.lua
+UI.lua
+Minimap.lua
