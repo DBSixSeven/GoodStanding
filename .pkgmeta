@@ -6,7 +6,9 @@ manual-changelog:
 
 ignore:
   - dist
+  - tools
   - README.md
   - .github
   - .gitignore
   - .pkgmeta
+  - .luarc.json
