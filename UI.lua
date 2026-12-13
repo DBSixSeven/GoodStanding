@@ -1,7 +1,6 @@
 -- UI.lua: Native Blizzard FrameXML End-of-Run Commendation Popup & Reputation Ledger.
 local _, GS = ...
 
-local pairs = pairs
 local ipairs = ipairs
 local pcall = pcall
 local tostring = tostring
@@ -73,12 +72,10 @@ local function CreateNativeWindow(globalName, width, height, titleText)
         local title = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
         title:SetPoint("TOPLEFT", 14, -10)
         title:SetText(titleText)
-        f.TitleText = title
 
         local closeBtn = GS.Skin:CreateCloseButton(f, function() f:Hide() end)
         closeBtn:ClearAllPoints()
         closeBtn:SetPoint("TOPRIGHT", -8, -8)
-        f.CloseButton = closeBtn
     else
         if f.SetTitle then
             f:SetTitle(titleText)
@@ -88,7 +85,6 @@ local function CreateNativeWindow(globalName, width, height, titleText)
             local title = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
             title:SetPoint("TOP", 0, -8)
             title:SetText(titleText)
-            f.TitleText = title
         end
 
         if not f.CloseButton then
@@ -96,7 +92,6 @@ local function CreateNativeWindow(globalName, width, height, titleText)
                 or CreateFrame("Button", nil, f, "UIPanelCloseButton")
             closeBtn:ClearAllPoints()
             closeBtn:SetPoint("TOPRIGHT", -4, -4)
-            f.CloseButton = closeBtn
         end
     end
 

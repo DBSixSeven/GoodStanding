@@ -76,11 +76,11 @@ local function SnapshotUnit(unit, targetTable)
     if (GS.IsSecret and GS.IsSecret(guid)) or not guid or string.sub(guid, 1, 7) ~= "Player-" then
         return
     end
-    local name, realm = UnitName(unit)
-    if GS.IsSecret and GS.IsSecret(name) then name = nil end
-    if GS.IsSecret and GS.IsSecret(realm) then realm = nil end
-    local _, classFile = UnitClass(unit)
-    if GS.IsSecret and GS.IsSecret(classFile) then classFile = nil end
+    local rawName, rawRealm = UnitName(unit)
+    local name = not (GS.IsSecret and GS.IsSecret(rawName)) and rawName or nil
+    local realm = not (GS.IsSecret and GS.IsSecret(rawRealm)) and rawRealm or nil
+    local _, rawClassFile = UnitClass(unit)
+    local classFile = not (GS.IsSecret and GS.IsSecret(rawClassFile)) and rawClassFile or nil
     local rawGuild = GetGuildInfo(unit)
     local guild = (not (GS.IsSecret and GS.IsSecret(rawGuild))) and GS.NormalizeGuild(rawGuild) or nil
 
@@ -257,8 +257,8 @@ end
 function Tracker:EvaluateInstanceState()
     local inInstance, instanceType = IsInInstance()
     if inInstance and instanceType == "party" then
-        local name, _, _, _, _, _, _, instanceID = GetInstanceInfo()
-        if GS.IsSecret and GS.IsSecret(name) then name = nil end
+        local rawName, _, _, _, _, _, _, instanceID = GetInstanceInfo()
+        local name = not (GS.IsSecret and GS.IsSecret(rawName)) and rawName or nil
         if GS.IsSecret and GS.IsSecret(instanceID) then return end
         instanceID = tonumber(instanceID) or 0
         if instanceID <= 0 then

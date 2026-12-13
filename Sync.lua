@@ -79,7 +79,8 @@ end
 
 local function ResolveChannel(channel)
     if channel == "PARTY" then
-        if IsInGroup and LE_PARTY_CATEGORY_INSTANCE and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then
+        local instanceCat = rawget(_G, "LE_PARTY_CATEGORY_INSTANCE")
+        if IsInGroup and instanceCat and IsInGroup(instanceCat) then
             return "INSTANCE_CHAT"
         elseif IsInGroup and IsInGroup() then
             return "PARTY"

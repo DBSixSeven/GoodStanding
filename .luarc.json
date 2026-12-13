@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.version": "Lua 5.1",
+  "runtime.builtin": {
+    "coroutine": "enable",
+    "debug": "disable",
+    "io": "disable",
+    "math": "enable",
+    "os": "disable",
+    "package": "disable",
+    "string": "enable",
+    "table": "enable"
+  },
+  "workspace.ignoreDir": [
+    ".git",
+    ".github",
+    ".release",
+    "dist",
+    "node_modules",
+    "tools"
+  ],
+  "workspace.library": [
+    "C:/Users/dalab/.vscode/extensions/ketho.wow-api-0.22.3/Annotations/Core",
+    "C:/Users/dalab/.vscode/extensions/ketho.wow-api-0.22.3/Annotations/FrameXML"
+  ],
+  "diagnostics.globals": [
+    "GoodStandingDB",
+    "GoodStandingSkinAPI",
+    "SLASH_GOODSTANDING1",
+    "SLASH_GOODSTANDING2",
+    "SLASH_GS1",
+    "SLASH_GS2",
+    "issecretvalue",
+    "LibStub",
+    "DaylightUI",
+    "FlareUI",
+    "ElvUI",
+    "AddOnSkins",
+    "EllesmereUI"
+  ],
+  "diagnostics.disable": [
+    "duplicate-set-field"
+  ],
+  "diagnostics.severity": {
+    "unused-local": "Warning",
+    "undefined-global": "Warning",
+    "redundant-parameter": "Warning"
+  }
+}

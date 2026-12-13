@@ -90,11 +90,11 @@ local function OnTooltipUnit(tooltip, data, isLegacyHook)
             return
         end
         if guid and str_sub(guid, 1, 7) == "Player-" then
-            local name, realm = UnitName(unit)
-            if GS.IsSecret and GS.IsSecret(name) then name = nil end
-            if GS.IsSecret and GS.IsSecret(realm) then realm = nil end
-            local _, classFile = UnitClass(unit)
-            if GS.IsSecret and GS.IsSecret(classFile) then classFile = nil end
+            local rawName, rawRealm = UnitName(unit)
+            local name = not (GS.IsSecret and GS.IsSecret(rawName)) and rawName or nil
+            local realm = not (GS.IsSecret and GS.IsSecret(rawRealm)) and rawRealm or nil
+            local _, rawClassFile = UnitClass(unit)
+            local classFile = not (GS.IsSecret and GS.IsSecret(rawClassFile)) and rawClassFile or nil
             local rawGuild = GetGuildInfo(unit)
             local guild = (not (GS.IsSecret and GS.IsSecret(rawGuild))) and GS.NormalizeGuild(rawGuild) or nil
             GS.Database:CachePlayer(guid, name, realm, classFile, guild, GS.GetTimestamp())

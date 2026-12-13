@@ -2,7 +2,7 @@
 ## Title: GoodStanding
 ## Notes: A positive-only, Uber-style reputation and dungeon tracker for WoW: Retail & Forever. Earn collectible 3D character commendation cards from PUG runs without toxicity, blacklists, or friend-boosting.
 ## Author: GoodStanding
-## Version: 1.4.1
+## Version: 1.4.2
 ## X-Website: https://github.com/DBSixSeven/GoodStanding
 ## X-License: GPLv3
 ## X-Curse-Project-ID: 1800914

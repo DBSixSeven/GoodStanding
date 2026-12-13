@@ -1,4 +1,4 @@
--- CardToast.lua: Collectible-style 3D Character Commendation Card Toast (260x390, 4-layer TGA + PlayerModel).
+-- CardToast.lua: Collectible-style Commendation Card Toast (260x410, custom TGA artwork).
 local _, GS = ...
 
 local tonumber = tonumber
@@ -16,7 +16,7 @@ local CardToast = {}
 GS.CardToast = CardToast
 
 local CARD_WIDTH = 260
-local CARD_HEIGHT = 390
+local CARD_HEIGHT = 410
 local DEFAULT_HOLD_SECONDS = 3.0
 local FADE_OUT_SECONDS = 0.45
 
@@ -200,97 +200,64 @@ local function CreateCardFrame()
     end
 
     -- ========================================================================
-    -- Layer 1: Unified Dark Backing (BACKGROUND) covering window behind title & char
+    -- Layer 1: Custom .tga Card Artwork
     -- ========================================================================
-    local darkBacking = f:CreateTexture(nil, "BACKGROUND")
-    darkBacking:SetPoint("TOPLEFT", f, "TOPLEFT", 28, -58)
-    darkBacking:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -28, 78)
-    darkBacking:SetColorTexture(0, 0, 0, 0.94)
-    f.darkBacking = darkBacking
-
-    -- ========================================================================
-    -- Layer 2: Live 3D Player Avatar (PlayerModel)
-    -- ========================================================================
-    local model = CreateFrame("PlayerModel", nil, f)
-    model:SetFrameLevel(f:GetFrameLevel() + 1)
-    model:SetPoint("TOPLEFT", f, "TOPLEFT", 44, -104)
-    model:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -40, 90)
-    f.playerModel = model
-
-    -- ========================================================================
-    -- Layer 3: Ornate .tga Card Frame Overlay (above PlayerModel)
-    -- ========================================================================
-    local artOverlay = CreateFrame("Frame", nil, f)
-    artOverlay:SetAllPoints(f)
-    artOverlay:SetFrameLevel(model:GetFrameLevel() + 2)
-    f.artOverlay = artOverlay
-
-    local cardArt = artOverlay:CreateTexture(nil, "ARTWORK")
+    local cardArt = f:CreateTexture(nil, "ARTWORK")
     cardArt:SetAllPoints(f)
     f.cardArt = cardArt
 
     -- ========================================================================
-    -- Layer 4: Text Alignment & Close Button (OVERLAY at higher FrameLevel)
+    -- Layer 2: Plaque Text, Total Counter & Close Button (OVERLAY)
     -- ========================================================================
     local textOverlay = CreateFrame("Frame", nil, f)
     textOverlay:SetAllPoints(f)
-    textOverlay:SetFrameLevel(model:GetFrameLevel() + 5)
+    textOverlay:SetFrameLevel(f:GetFrameLevel() + 2)
     f.textOverlay = textOverlay
 
-    -- Top Category Title: inside top of inner window, right above character (TOP, 0, -86)
-    local titleText = textOverlay:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    local titleFontPath = select(1, titleText:GetFont())
-    if titleFontPath then
-        titleText:SetFont(titleFontPath, 12, "OUTLINE")
-    end
-    titleText:SetPoint("TOP", f, "TOP", 0, -86)
-    titleText:SetWidth(172)
-    titleText:SetJustifyH("CENTER")
-    titleText:SetShadowOffset(1, -1)
-    titleText:SetShadowColor(0, 0, 0, 1)
-    f.titleText = titleText
-
-    -- Bottom Nameplate Line 1: Player Name & Class Color (BOTTOM, 0, 44)
+    -- Dark Plaque Line 1: Player Name & Class Color
     local playerNameText = textOverlay:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     local nameFontPath = select(1, playerNameText:GetFont())
     if nameFontPath then
-        playerNameText:SetFont(nameFontPath, 12)
+        playerNameText:SetFont(nameFontPath, 13)
     end
-    playerNameText:SetPoint("BOTTOM", f, "BOTTOM", 0, 44)
-    playerNameText:SetWidth(176)
+    playerNameText:SetPoint("CENTER", f, "BOTTOM", 0, 138)
+    playerNameText:SetWidth(160)
     playerNameText:SetJustifyH("CENTER")
     playerNameText:SetShadowOffset(1, -1)
     playerNameText:SetShadowColor(0, 0, 0, 1)
     f.playerNameText = playerNameText
 
-    -- Bottom Nameplate Line 2: Concise Vouch Source (BOTTOM, 0, 31)
+    -- Dark Plaque Line 2: "<player>\ncommended you"
     local vouchText = textOverlay:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     local vouchFontPath = select(1, vouchText:GetFont())
     if vouchFontPath then
         vouchText:SetFont(vouchFontPath, 10)
     end
-    vouchText:SetPoint("BOTTOM", f, "BOTTOM", 0, 31)
-    vouchText:SetWidth(176)
-    vouchText:SetWordWrap(false)
+    vouchText:SetPoint("CENTER", f, "BOTTOM", 0, 114)
+    vouchText:SetWidth(148)
+    vouchText:SetWordWrap(true)
     vouchText:SetJustifyH("CENTER")
     vouchText:SetShadowOffset(1, -1)
     vouchText:SetShadowColor(0, 0, 0, 1)
     f.vouchText = vouchText
 
-    -- Subtle Footer Counter below card (TOP of footer -> BOTTOM of card, 0, -6)
-    local footerText = textOverlay:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    footerText:SetPoint("TOP", f, "BOTTOM", 0, -6)
-    footerText:SetWidth(260)
-    footerText:SetJustifyH("CENTER")
-    footerText:SetShadowOffset(1, -1)
-    footerText:SetShadowColor(0, 0, 0, 1)
-    footerText:SetTextColor(1.0, 0.85, 0.30)
-    f.footerText = footerText
+    -- Bottom Gold Ribbon Counter: sits right after "Total Commendations:"
+    local countText = textOverlay:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local countFontPath = select(1, countText:GetFont())
+    if countFontPath then
+        countText:SetFont(countFontPath, 12)
+    end
+    countText:SetPoint("LEFT", f, "BOTTOM", 57, 46)
+    countText:SetWidth(36)
+    countText:SetJustifyH("LEFT")
+    countText:SetTextColor(0.12, 0.08, 0.04)
+    countText:SetShadowOffset(0, 0)
+    f.countText = countText
 
     -- Sleek 18x18 Close Button tucked into the top-right corner
     local closeBtn = CreateFrame("Button", nil, textOverlay)
     closeBtn:SetSize(18, 18)
-    closeBtn:SetPoint("TOPRIGHT", f, "TOPRIGHT", -12, -12)
+    closeBtn:SetPoint("TOPRIGHT", f, "TOPRIGHT", -12, -14)
 
     local closeBg = closeBtn:CreateTexture(nil, "BACKGROUND")
     closeBg:SetAllPoints(closeBtn)
@@ -372,29 +339,6 @@ local function CreateCardFrame()
     return f
 end
 
-local function ApplyPlayerModel(model)
-    if not model then
-        return
-    end
-    model:ClearModel()
-    model:SetUnit("player")
-    if model.SetPortraitZoom then
-        pcall(model.SetPortraitZoom, model, 0.50)
-    end
-    if model.SetCamDistanceScale then
-        pcall(model.SetCamDistanceScale, model, 1.15)
-    end
-    if model.SetPosition then
-        pcall(model.SetPosition, model, 0, 0, -0.06)
-    end
-    if model.SetFacing then
-        pcall(model.SetFacing, model, 0.28)
-    end
-    if model.SetAnimation then
-        pcall(model.SetAnimation, model, 68)
-    end
-end
-
 function CardToast:DisplayCard(data)
     local f = CreateCardFrame()
     isCardActive = true
@@ -412,8 +356,7 @@ function CardToast:DisplayCard(data)
         classHex = c.colorStr or str_format("ff%02x%02x%02x", math_floor(c.r * 255 + 0.5), math_floor(c.g * 255 + 0.5), math_floor(c.b * 255 + 0.5))
     end
 
-    -- Apply custom .tga card artwork + unified dark backing
-    f.darkBacking:Show()
+    -- Apply custom .tga card artwork
     f.cardArt:SetTexture(style.texture)
     f.cardArt:Show()
     if f.SetBackdropColor then
@@ -426,31 +369,21 @@ function CardToast:DisplayCard(data)
         end
     end
 
-    -- Apply Card Texts
-    f.titleText:SetText(str_format("|c%s%s|r", style.accentHex, style.title))
+    -- Apply Card Texts inside the dark plaque & bottom gold ribbon
     f.playerNameText:SetText(str_format("|c%s%s|r", classHex, myName))
 
     local giver = data.giverName or "A teammate"
-    f.vouchText:SetText(str_format("|cffe6d8b8Vouched by %s|r", giver))
+    f.vouchText:SetText(str_format("|cffe6d8b8%s\ncommended you|r", giver))
 
     local totalCount = tonumber(data.totalCommendations) or 1
-    f.footerText:SetText("Total Commendations: " .. tostring(totalCount))
+    f.countText:SetText(tostring(totalCount))
 
-    -- Show immediately at full alpha and populate 3D PlayerModel
+    -- Show immediately at full alpha
     phase = "HOLD"
     phaseElapsed = 0
     lastAlpha = 1.0
     f:SetAlpha(1.0)
     f:Show()
-    ApplyPlayerModel(f.playerModel)
-
-    if C_Timer and C_Timer.After then
-        C_Timer.After(0.06, function()
-            if f:IsShown() then
-                ApplyPlayerModel(f.playerModel)
-            end
-        end)
-    end
 
     PlayCelebrationSound()
 end

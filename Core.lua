@@ -19,7 +19,7 @@ local tbl_insert = table.insert
 -- ============================================================================
 -- Constants & Configuration
 -- ============================================================================
-GS.VERSION = "1.4.1"
+GS.VERSION = "1.4.2"
 GS.ADDON_PREFIX = "GOODSTANDING"
 GS.ICON_PATH = "Interface\\AddOns\\GoodStanding\\Media\\icon.tga"
 GS.PAIR_COOLDOWN_SECONDS = 1209600 -- 14 days global cooldown per (giver, receiver) pair
@@ -290,16 +290,17 @@ function GS.IsMouseOver(frame)
 end
 
 function GS.GetPlayerInfo()
-    local guid = UnitGUID("player")
-    if GS.IsSecret(guid) then guid = nil end
-    local name, realm = UnitName("player")
-    if GS.IsSecret(name) then name = nil end
-    if GS.IsSecret(realm) or not realm or realm == "" then
-        realm = GetRealmName and GetRealmName() or ""
-        if GS.IsSecret(realm) then realm = "" end
+    local rawGuid = UnitGUID("player")
+    local guid = not GS.IsSecret(rawGuid) and rawGuid or nil
+    local rawName, rawRealm = UnitName("player")
+    local name = not GS.IsSecret(rawName) and rawName or nil
+    local realm = not GS.IsSecret(rawRealm) and rawRealm or ""
+    if realm == "" then
+        local rawFallbackRealm = GetRealmName and GetRealmName() or ""
+        realm = not GS.IsSecret(rawFallbackRealm) and rawFallbackRealm or ""
     end
-    local _, classFile = UnitClass("player")
-    if GS.IsSecret(classFile) then classFile = nil end
+    local _, rawClassFile = UnitClass("player")
+    local classFile = not GS.IsSecret(rawClassFile) and rawClassFile or nil
     local rawGuild = GetGuildInfo("player")
     local guild = not GS.IsSecret(rawGuild) and GS.NormalizeGuild(rawGuild) or nil
     return guid, name, realm, classFile, guild

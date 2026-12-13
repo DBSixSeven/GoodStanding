@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.2
+- **Redesigned Commendation Cards:** Replaced the 3D character model cutout with custom framed emblem artwork for each commendation category (`Smooth & Skilled`, `Helpful & Patient`, `Chill & Friendly`, and `Great Leader`), displaying `<player> commended you` and your total commendations directly on the card.
+- **Retail & Forever Stability:** Hardened unit/instance info checks and optional UI skin/LibStub detection for cleaner compatibility across both WoW Retail and WoW: Forever.
+
 ## v1.4.1
 - **Ledger & Popup Layout Fix:** Added a dedicated `ContentFrame` container and 1px footer divider inside native windows so character summaries never overlap the title bar and synced database counts never collide with footer buttons.
 - **Tab Spacing & Chrome Consistency:** Fixed overlapping `My Standing` / `Recent Runs` / `Top Commended` tabs with proper padding and positive spacing, and removed Blizzard title/red-X chrome when DaylightUI skinning is active.

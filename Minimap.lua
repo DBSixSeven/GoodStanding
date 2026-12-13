@@ -157,9 +157,10 @@ function MinimapMod:Init()
     local minimapDB = GoodStandingDB and GoodStandingDB.settings and GoodStandingDB.settings.minimap or { hide = false, minimapPos = 220 }
 
     -- Use LibDBIcon-1.0 + LibDataBroker-1.1 if provided by another addon, else standalone button
-    if type(_G.LibStub) == "function" then
-        local okLDB, ldb = pcall(_G.LibStub, "LibDataBroker-1.1", true)
-        local okIcon, iconLib = pcall(_G.LibStub, "LibDBIcon-1.0", true)
+    local libStub = rawget(_G, "LibStub")
+    if type(libStub) == "function" or type(libStub) == "table" then
+        local okLDB, ldb = pcall(function() return libStub("LibDataBroker-1.1", true) end)
+        local okIcon, iconLib = pcall(function() return libStub("LibDBIcon-1.0", true) end)
         if okLDB and ldb and okIcon and iconLib then
             local dataObj = ldb:NewDataObject("GoodStanding", {
                 type = "launcher",

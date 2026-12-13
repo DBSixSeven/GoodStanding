@@ -51,7 +51,7 @@ local externalSkinners = {}
 -- Framework Detection
 -- ============================================================================
 local function GetDaylightAPI()
-    local dui = _G.DaylightUI
+    local dui = rawget(_G, "DaylightUI")
     if type(dui) == "table" and type(dui.API) == "table" and dui.API.major == 1 then
         return dui.API, dui
     end
@@ -59,8 +59,9 @@ local function GetDaylightAPI()
 end
 
 local function GetElvUI()
-    if type(_G.ElvUI) == "table" then
-        local E = _G.ElvUI[1]
+    local elv = rawget(_G, "ElvUI")
+    if type(elv) == "table" then
+        local E = elv[1]
         if type(E) == "table" and type(E.GetModule) == "function" then
             local ok, S = pcall(E.GetModule, E, "Skins", true)
             if ok and type(S) == "table" then
@@ -73,8 +74,9 @@ local function GetElvUI()
 end
 
 local function GetAddOnSkins()
-    if type(_G.AddOnSkins) == "table" then
-        local AS = _G.AddOnSkins[1] or _G.AddOnSkins
+    local addOnSkins = rawget(_G, "AddOnSkins")
+    if type(addOnSkins) == "table" then
+        local AS = addOnSkins[1] or addOnSkins
         if type(AS) == "table" and type(AS.SkinFrame) == "function" then
             return AS
         end
@@ -83,11 +85,13 @@ local function GetAddOnSkins()
 end
 
 local function GetFlareUI()
-    if type(_G.FlareUI) == "table" then
-        return _G.FlareUI
+    local flareUI = rawget(_G, "FlareUI")
+    if type(flareUI) == "table" then
+        return flareUI
     end
-    if type(_G.FlareUIDB) == "table" then
-        return _G.FlareUIDB
+    local flareUIDB = rawget(_G, "FlareUIDB")
+    if type(flareUIDB) == "table" then
+        return flareUIDB
     end
     if C_AddOns and C_AddOns.IsAddOnLoaded then
         local ok, loaded = pcall(C_AddOns.IsAddOnLoaded, "FlareUI")
@@ -99,7 +103,7 @@ local function GetFlareUI()
 end
 
 local function GetEllesmereUI()
-    local ell = _G.EllesmereUI or _G.Ellesmere
+    local ell = rawget(_G, "EllesmereUI") or rawget(_G, "Ellesmere")
     if type(ell) == "table" then
         return ell
     end
@@ -107,8 +111,9 @@ local function GetEllesmereUI()
 end
 
 local function GetLibSharedMedia()
-    if type(_G.LibStub) == "function" then
-        local ok, lsm = pcall(_G.LibStub, "LibSharedMedia-3.0", true)
+    local libStub = rawget(_G, "LibStub")
+    if type(libStub) == "function" or type(libStub) == "table" then
+        local ok, lsm = pcall(function() return libStub("LibSharedMedia-3.0", true) end)
         if ok and type(lsm) == "table" then
             return lsm
         end
@@ -117,8 +122,9 @@ local function GetLibSharedMedia()
 end
 
 local function HasAce3()
-    if type(_G.LibStub) == "function" then
-        local ok, ace = pcall(_G.LibStub, "AceGUI-3.0", true)
+    local libStub = rawget(_G, "LibStub")
+    if type(libStub) == "function" or type(libStub) == "table" then
+        local ok, ace = pcall(function() return libStub("AceGUI-3.0", true) end)
         if ok and ace then
             return true
         end
