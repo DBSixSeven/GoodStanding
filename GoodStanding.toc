@@ -6,7 +6,7 @@
 ## X-Website: https://github.com/DBSixSeven/GoodStanding
 ## X-License: GPLv3
 ## X-Curse-Project-ID: 1800914
-## X-Wago-ID: EGPa93N1
+## X-Wago-ID: jK8Wej6y
 ## IconTexture: Interface\AddOns\GoodStanding\Media\icon.tga
 ## OptionalDeps: DaylightUI, FlareUI, ElvUI, AddOnSkins, EllesmereUI, Ace3, LibStub, LibDataBroker-1.1, LibDBIcon-1.0
 ## SavedVariables: GoodStandingDB
