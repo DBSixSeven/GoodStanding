@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.3
+- **Redesigned Commendation Cards:** Replaced the 3D character model cutout with custom framed emblem artwork for each commendation category (`Smooth & Skilled`, `Helpful & Patient`, `Chill & Friendly`, and `Great Leader`), displaying `<player> commended you` and your total commendations directly on the card.
+- **Retail & Forever Stability:** Hardened unit/instance info checks and optional UI skin/LibStub detection for cleaner compatibility across both WoW Retail and WoW: Forever.
+
 ## v1.4.2
 - **Redesigned Commendation Cards:** Replaced the 3D character model cutout with custom framed emblem artwork for each commendation category (`Smooth & Skilled`, `Helpful & Patient`, `Chill & Friendly`, and `Great Leader`), displaying `<player> commended you` and your total commendations directly on the card.
 - **Retail & Forever Stability:** Hardened unit/instance info checks and optional UI skin/LibStub detection for cleaner compatibility across both WoW Retail and WoW: Forever.

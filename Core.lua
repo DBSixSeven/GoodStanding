@@ -19,7 +19,7 @@ local tbl_insert = table.insert
 -- ============================================================================
 -- Constants & Configuration
 -- ============================================================================
-GS.VERSION = "1.4.2"
+GS.VERSION = "1.4.3"
 GS.ADDON_PREFIX = "GOODSTANDING"
 GS.ICON_PATH = "Interface\\AddOns\\GoodStanding\\Media\\icon.tga"
 GS.PAIR_COOLDOWN_SECONDS = 1209600 -- 14 days global cooldown per (giver, receiver) pair
